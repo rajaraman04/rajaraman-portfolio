@@ -151,11 +151,10 @@ export function Atmosphere({ enabled }: { enabled: boolean }) {
       tint();
       if (!enabled) paint(performance.now());
     };
-    function start() {
+    const start = requestAnimationFrame(() => {
       fit();
       resume();
-    }
-    const defer = window.setTimeout(start, innerWidth <= 760 ? 1300 : 0);
+    });
     addEventListener("pointermove", track);
     addEventListener("resize", fit);
     addEventListener("scroll", onScroll, { passive: true });
@@ -170,7 +169,7 @@ export function Atmosphere({ enabled }: { enabled: boolean }) {
       removeEventListener("scroll", onScroll);
       cancelAnimationFrame(tintFrame);
       clearTimeout(timer);
-      clearTimeout(defer);
+      cancelAnimationFrame(start);
       document.removeEventListener("visibilitychange", resume);
     };
   }, [enabled]);

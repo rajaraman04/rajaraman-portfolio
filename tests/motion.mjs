@@ -11,10 +11,14 @@ const snap = async (name) => {
 };
 try {
   await page.goto(base, { waitUntil: "networkidle" });
-  const line = page.locator(".typing");
+  const line = page.locator(".typing .full-line");
   const initial = await line.textContent();
-  await page.waitForTimeout(1100);
-  assert.notEqual(await line.textContent(), initial);
+  await page.waitForFunction(
+    (previous) =>
+      document.querySelector(".typing .full-line").textContent !== previous,
+    initial,
+    { timeout: 8000 },
+  );
   await snap("typed");
   await page.locator("footer .motion-button").click();
   assert.equal(await page.locator("html").getAttribute("data-motion"), "off");

@@ -154,13 +154,6 @@ body:has(.drawer[open]) {
   [data-motion="on"] .portrait:before {
     animation: none;
   }
-  [data-motion="on"] .portrait:after {
-    animation-delay: 1.4s;
-    animation-fill-mode: backwards;
-  }
-  [data-motion="on"] .role {
-    animation-delay: 1.4s;
-  }
   [data-motion="on"] .ribbon > div {
     animation-duration: 50s;
   }
@@ -1086,9 +1079,6 @@ body:has(.drawer[open]) {
   }
   .case .architecture .flow-caption {
     padding: 8px 0;
-  }
-  [data-motion="on"] .hero .portrait path {
-    animation-delay: 0.7s;
   }
   .hero .portrait img {
     opacity: 1;

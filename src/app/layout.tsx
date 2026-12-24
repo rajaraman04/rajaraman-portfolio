@@ -37,7 +37,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch{}",
+              `(() => {
+                const settings = document.documentElement.dataset;
+                let paused = false;
+                try {
+                  if (localStorage.theme === 'light') settings.theme = 'light';
+                  paused = localStorage.motion === 'paused';
+                } catch {}
+                settings.motion = paused || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+              })()`,
           }}
         />
       </head>

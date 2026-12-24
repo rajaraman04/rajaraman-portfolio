@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type CSSProperties,
 } from "react";
 import { Pause, Play, ChevronRight } from "lucide-react";
 
@@ -14,6 +15,12 @@ import { compact, phrases } from "@/content/portfolio";
 const Motion = createContext({ enabled: false, toggle: () => {} });
 export function MotionProvider({ children }: { children: ReactNode }) {
   const [enabled, set] = useState(false);
+  // The head script already applied the preference before first paint.
+  // Never overwrite it with the initial server state during hydration.
+  function applyMotion(on: boolean) {
+    document.documentElement.dataset.motion = on ? "on" : "off";
+    set(on);
+  }
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const read = () => {
@@ -21,7 +28,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       try {
         paused = localStorage.motion === "paused";
       } catch {}
-      set(!media.matches && !paused);
+      applyMotion(!media.matches && !paused);
     };
     read();
     media.addEventListener("change", read);
@@ -40,17 +47,18 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       .querySelectorAll(
         ".eyebrow,.highlights a,.job,.skill,.school,#certifications article,#notes details,.split,.story,.reader article>div,.metrics b,.case .row",
       )
-      .forEach((el) => observer.observe(el));
+      .forEach((el) => {
+        // Content already painted in the first viewport must not fade out
+        // and enter a second time when the observer attaches.
+        if (el.getBoundingClientRect().top >= innerHeight) observer.observe(el);
+      });
     return () => {
       observer.disconnect();
       media.removeEventListener("change", read);
     };
   }, []);
-  useEffect(() => {
-    document.documentElement.dataset.motion = enabled ? "on" : "off";
-  }, [enabled]);
   function toggle() {
-    set(!enabled);
+    applyMotion(!enabled);
     try {
       if (enabled) localStorage.motion = "paused";
       else localStorage.removeItem("motion");
@@ -104,40 +112,58 @@ export function useVisibleMotion(threshold = 0.18) {
 }
 
 export function TypeLine() {
-  const { ref, running, enabled } = useVisibleMotion();
+  const { ref, running } = useVisibleMotion();
   const [index, advance] = useState(0);
-  const [length, write] = useState(0);
-  const [short, setShort] = useState(false);
+
   useEffect(() => {
-    const mq = matchMedia("(max-width:760px)");
-    function change() {
-      setShort(mq.matches);
-      advance(0);
-      write(0);
-    }
-    change();
-    mq.addEventListener("change", change);
-    return () => mq.removeEventListener("change", change);
+    const media = matchMedia("(max-width:760px)");
+    const reset = () => advance(0);
+    media.addEventListener("change", reset);
+    return () => media.removeEventListener("change", reset);
   }, []);
-  const lines = short ? compact.phrases : phrases;
-  const line = lines[index % lines.length];
+
   useEffect(() => {
     if (!running) return;
-    const timer = setTimeout(
-      () => {
-        if (length === line.length) {
-          advance((i) => (i + 1) % lines.length);
-          write(0);
-        } else write((n) => n + 1);
-      },
-      length === line.length ? (short ? 3150 : 2200) : short ? 85 : 68,
+    const mobile = matchMedia("(max-width:760px)").matches;
+    const count = mobile ? compact.phrases.length : phrases.length;
+    // CSS starts typing before React loads. Wait for that same animation
+    // to finish, even when hydration completes midway through a phrase.
+    const typing = ref.current
+      ?.querySelector(mobile ? ".compact-line" : ".full-line")
+      ?.getAnimations()[0];
+    let cancelled = false;
+    let timer: number | undefined;
+    function hold() {
+      if (!cancelled)
+        timer = window.setTimeout(
+          () => advance((i) => (i + 1) % count),
+          mobile ? 3150 : 2200,
+        );
+    }
+    if (typing) typing.finished.then(hold, hold);
+    else hold();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [running, index, ref]);
+
+  function phrase(text: string, variant: string) {
+    return (
+      <span
+        key={variant + text}
+        className={variant}
+        style={{ "--characters": text.length } as CSSProperties}
+      >
+        {text}
+      </span>
     );
-    return () => clearTimeout(timer);
-  }, [running, length, line, short, lines]);
+  }
   return (
     <div ref={ref} className="typing" aria-hidden="true">
       <ChevronRight size={17} />
-      {enabled ? line.slice(0, length) : line}
+      {phrase(phrases[index % phrases.length], "full-line")}
+      {phrase(compact.phrases[index % compact.phrases.length], "compact-line")}
       <i />
     </div>
   );

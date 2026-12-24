@@ -13,6 +13,37 @@
   gap: 6px;
   font: 500 15px var(--font-geist-mono);
 }
+.typing span {
+  white-space: pre;
+  overflow: hidden;
+  flex: none;
+}
+.typing .compact-line {
+  display: none;
+}
+[data-motion="on"] .typing span {
+  animation: type-line calc(var(--characters) * 68ms)
+    steps(var(--characters), end) both;
+}
+@keyframes type-line {
+  from {
+    width: 0;
+  }
+  to {
+    width: calc(var(--characters) * 1ch);
+  }
+}
+@media (max-width: 760px) {
+  .typing .full-line {
+    display: none;
+  }
+  .typing .compact-line {
+    display: block;
+  }
+  [data-motion="on"] .typing span {
+    animation-duration: calc(var(--characters) * 85ms);
+  }
+}
 .typing i {
   height: 1em;
   width: 7px;
