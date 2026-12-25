@@ -167,9 +167,42 @@ nav a[aria-current]:after {
   background: var(--blue);
 }
 .resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   border: 1px solid var(--blue);
-  border-radius: 6px;
-  padding: 4px 10px;
+  border-radius: 7px;
+  color: var(--blue);
+  padding: 8px 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.resume:hover {
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+.head .resume {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+.hero-links,
+.contact-links,
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-links,
+.contact-links {
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.cta .resume {
+  align-self: stretch;
+  min-height: 44px;
+}
+.contact-links {
+  margin-top: 20px;
 }
 dialog {
   margin: auto;
@@ -265,7 +298,7 @@ p {
   color: var(--muted);
   font-size: 16px;
 }
-.cta {
+.hero-links {
   margin: 20px 0 12px;
 }
 .primary {
@@ -698,9 +731,6 @@ form {
   align-items: start;
   gap: 7%;
 }
-.split .social {
-  margin-top: 20px;
-}
 form label {
   display: block;
   margin-bottom: 16px;
@@ -935,8 +965,8 @@ fieldset:has(label:last-of-type input:checked) span:first-child {
     gap: 10px;
     font-size: 14px;
   }
-  .cta {
-    gap: 14px;
+  .hero-links {
+    column-gap: 14px;
   }
   .social {
     gap: 14px;
@@ -1092,7 +1122,7 @@ fieldset:has(label:last-of-type input:checked) span:first-child {
   .chips span {
     font-size: 12px;
   }
-  .cta .social {
+  .hero-links .social {
     gap: 9px;
   }
   .primary {

@@ -32,6 +32,9 @@
   font-size: 25px;
   gap: 0;
 }
+.drawer .resume {
+  margin-bottom: 12px;
+}
 .drawer-links {
   border-block: 1px solid var(--line);
   padding-block: 8px;
@@ -86,11 +89,12 @@ body:has(.drawer[open]) {
   }
   .head > div,
   .social,
-  .cta .social {
+  .hero-links .social {
     gap: 0;
   }
   .head .resume {
-    min-height: 40px;
+    min-height: 44px;
+    margin-right: 6px;
   }
   .head {
     height: 56px;
@@ -243,9 +247,12 @@ body:has(.drawer[open]) {
     line-height: 1.46;
     max-width: 36em;
   }
-  .cta {
+  .hero-links {
     margin: 12px 0 8px;
+  }
+  .cta {
     gap: 9px;
+    font-size: 14px;
   }
   .cta .primary {
     padding: 10px 13px;
@@ -895,7 +902,11 @@ body:has(.drawer[open]) {
     font-size: 13px;
   }
   .cta {
-    gap: 2px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .cta .resume {
+    padding-inline: 9px;
   }
   .cta .primary {
     font-size: 13px;
@@ -951,7 +962,7 @@ body:has(.drawer[open]) {
     line-height: 1.36;
     margin: 7px 0;
   }
-  .cta {
+  .hero-links {
     margin: 8px 0 6px;
   }
 }
@@ -1050,7 +1061,7 @@ body:has(.drawer[open]) {
     max-width: 245px;
     margin: auto;
   }
-  .cta {
+  .hero-links {
     margin: 6px 0;
   }
   .current,

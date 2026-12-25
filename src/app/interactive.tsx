@@ -18,6 +18,29 @@ import { gmail, profile as p } from "@/content/profile";
 
 import { MotionButton } from "./motion";
 export { Walkthrough as Flow } from "./motion";
+export function ResumeLink({
+  compact = false,
+  onClick,
+}: {
+  compact?: boolean;
+  onClick?: () => void;
+}) {
+  if (!p.resume) return null;
+  return (
+    <a
+      className="resume"
+      href={p.resume}
+      download
+      onClick={onClick}
+      aria-label="Download résumé (PDF)"
+      title="Download résumé (PDF)"
+    >
+      <Download aria-hidden="true" />
+      {compact ? "Résumé" : "Download Résumé"}
+    </a>
+  );
+}
+
 export function Social() {
   return (
     <div className="social flex items-center gap-4">
@@ -226,11 +249,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          {p.resume && (
-            <a download className="resume" href={p.resume}>
-              <Download /> Résumé
-            </a>
-          )}
+          <ResumeLink compact />
           <button
             onClick={menu}
             aria-label="Open navigation and search"
@@ -274,6 +293,7 @@ export function Header() {
               <X />
             </button>
           </div>
+          <ResumeLink onClick={() => drawer.current?.close()} />
           <div className="drawer-links">
             {sections.map((n) => (
               <a
@@ -429,7 +449,10 @@ export function Contact({ ready }: { ready: boolean }) {
           </button>
         </div>
         <small role="status">{copy}</small>
-        <Social />
+        <div className="contact-links">
+          <ResumeLink />
+          <Social />
+        </div>
       </div>
       <form onSubmit={send}>
         <label>

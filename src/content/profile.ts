@@ -17,7 +17,8 @@ export const profile = {
     "If your team is shipping LLM-powered products where accuracy and trust are non-negotiable, let’s talk.",
     "Open to remote, hybrid and on-site opportunities across the US.",
   ],
-  resume: "",
+  resume:
+    "https://github.com/rajaraman04/rajaraman04/raw/main/Resume_Rajaraman_Rajagopalan.pdf",
   projects: [
     { slug: "policypilot", name: "PolicyPilot" },
     { slug: "agentic-vision", name: "Agentic Vision" },

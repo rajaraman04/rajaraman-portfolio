@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { compact, portfolio as p } from "@/content/portfolio";
 import { Actions, Art, Copy, Title, Out } from "./parts";
-import { Social, Contact, Disclosure } from "./interactive";
+import { Social, Contact, Disclosure, ResumeLink } from "./interactive";
 
 function ToolList({ tools }: { tools: string }) {
   return (
@@ -99,10 +99,13 @@ export default function Home() {
           <a className="current" href="#nutriscan">
             {p.jobs[0].role} at NutriScan
           </a>
-          <div className="cta flex items-center gap-5">
-            <a className="primary" href="#projects">
-              Explore My Work <ArrowUpRight />
-            </a>
+          <div className="hero-links">
+            <div className="cta">
+              <a className="primary" href="#projects">
+                Explore My Work <ArrowUpRight />
+              </a>
+              <ResumeLink compact />
+            </div>
             <Social />
           </div>
           <div className="location">{p.location}</div>

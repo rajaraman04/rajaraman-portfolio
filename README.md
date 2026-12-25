@@ -10,7 +10,7 @@ Use Node.js 22.16 or newer in the Node 22 line. Run `npm ci` on a fresh checkout
 
 Edit [src/content/portfolio.ts](src/content/portfolio.ts). Use project slugs consistently across links and styles. Keep project order aligned with the four technical illustrations, metrics, and case study chapter boundaries. In article copy, a leading equals sign or exclamation mark identifies a heading, a hyphen marks a list item, and adjacent pipe-delimited lines form a table. The first line supplies its column headers.
 
-- Put a current approved PDF in `public` and set `resume` to its path beginning with a slash. The header download becomes visible across the site.
+- The header, mobile menu, hero and contact section share the résumé URL in `src/content/profile.ts`. Replace `Resume_Rajaraman_Rajagopalan.pdf` on the main branch of `rajaraman04/rajaraman04` to update the download. Keep that repository public. An empty `resume` hides the links.
 - Set each certificate’s `pdf` after approving its public copy. Set `report` for the reviewed research report. Never copy unreviewed documents or private data into the public folder.
 - Set the two `demos` entries to the deployed PolicyPilot and Agentic Vision URLs in that order.
 - Both themes use the same natural-color portrait. Replace `public/portrait.png` with a transparent square crop to change it.
